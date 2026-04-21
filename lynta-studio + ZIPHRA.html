@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIPHRA DESIGN | Experience</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* ==========================================================================
+           ESTÉTICA: "LUJO ELÉCTRICO 2.0" (ZIPHRA) - VANGUARDIA INTERACTIVA
+           + INTEGRACIÓN EFECTOS VISUALES DE IMAGEN (GLOW, AURA LINES, NEON)
+        ========================================================================== */
+
+        :root {
+            --bg-primary: #0a0510;       
+            --bg-secondary: #170a29;     
+            --text-main: #f5f3ff;        
+            --text-muted: #a78bfa;       
+            --accent-glow: #ec4899;      
+            --accent-violet: #6d28d9;
+            --accent-cyan: #06b6d4;      
+            --border-glow: rgba(236, 72, 153, 0.4);
+            --border-subtle: rgba(245, 243, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        /* --- BASE & TEXTURIZADO --- */
+        body {
+            background-color: var(--bg-primary);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300; 
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            letter-spacing: 0.03em;
+            position: relative;
+        }
+
+        /* Ocultar el cursor por defecto solo en escritorio 
+           DESACTIVADO PARA USAR CURSOR NATIVO Y MEJORAR RENDIMIENTO */
+        /*
+        @media (pointer: fine) {
+            body, a, button, input, select, textarea, .service-card, .project-card, .pack-card { cursor: none !important; }
+        }
+        */
+
+        /* Grano digital */
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 9999; mix-blend-mode: overlay;
+        }
+
+        /* --- AURA DINÁMICA DE FONDO Y LÍNEAS DE LUZ --- */
+        .aura-bg {
+            position: fixed; top: 0; left: 0; width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(236,72,153,0.15) 0%, rgba(109,40,217,0.1) 40%, transparent 70%);
+            border-radius: 50%; 
+            z-index: 0;
+            transform: translate(-50%, -50%) translateZ(0); 
+            mix-blend-mode: screen; filter: blur(30px);
+            pointer-events: none; 
+            will-change: transform; 
+        }
+        /* Líneas de Aura (Ondas) */
+        .aura-bg::before, .aura-bg::after {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 200vw; height: 50vh; border-radius: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(ellipse at center, rgba(109,40,217,0.2) 0%, transparent 60%);
+            filter: blur(20px); z-index: -1; pointer-events: none;
+        }
+        .aura-bg::before { transform: translate(-50%, -50%) rotate(-15deg); background: radial-gradient(ellipse at center, rgba(236,72,153,0.15) 0%, transparent 70%); }
+        .aura-bg::after { transform: translate(-50%, -50%) rotate(25deg); background: radial-gradient(ellipse at center, rgba(109,40,217,0.15) 0%, transparent 70%); }
+
+        /* --- CURSOR DE AUTOR --- */
+        .cursor-dot {
+            display: none !important; /* DESACTIVADO PARA USAR CURSOR NATIVO */
+            position: fixed; top: 0; left: 0; width: 8px; height: 8px;
+            background: #fff; 
+            border-radius: 50%; pointer-events: none; z-index: 10000; transform: translate(-50%, -50%) translateZ(0);
+            box-shadow: 0 0 15px 4px var(--accent-glow); 
+            will-change: transform;
+        }
+        .cursor-ring {
+            display: none !important; /* DESACTIVADO PARA USAR CURSOR NATIVO */
+            position: fixed; top: 0; left: 0; width: 40px; height: 40px;
+            border: 2px solid rgba(109, 40, 217, 0.8); border-radius: 50%;
+            pointer-events: none; z-index: 9999; transform: translate(-50%, -50%) translateZ(0);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.55rem; font-weight: 700; color: #fff; letter-spacing: 1.5px;
+            box-shadow: 0 0 20px rgba(109, 40, 217, 0.4), inset 0 0 10px rgba(109, 40, 217, 0.2);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+            will-change: transform, width, height;
+        }
+
+        /* --- ANIMACIONES DE REVELADO (MASKING) --- */
+        .gsap-mask { overflow: hidden; display: block; padding-bottom: 5px; }
+        .gsap-mask-inner { display: block; transform: translateY(110%); opacity: 0; transform-origin: left bottom; }
+        
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Efecto Neón en Textos Principales */
+        h1, h2, h3, h4, .logo-symbol, .testimonial-quote, .pack-card .price {
+            font-family: 'Playfair Display', serif; font-weight: 400; color: var(--text-main);
+        }
+        h1 { text-shadow: 0 0 20px rgba(236, 72, 153, 0.4), 0 0 40px rgba(109, 40, 217, 0.3); }
+        h1 i, h2 i { color: #fff; font-style: italic; text-shadow: 0 0 15px var(--accent-glow), 0 0 30px var(--accent-violet); }
+
+        /* --- MENÚ GLASSMORPHISM & DYNAMIC GLOW UNDERLINE --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 1.5rem 8%;
+            display: flex; justify-content: space-between; align-items: center; z-index: 2000; 
+            background: rgba(10, 5, 16, 0.7);
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: padding 0.4s ease;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-main); }
+        .logo-symbol { font-size: 1.4rem; font-weight: 700; color: #fff; text-shadow: 0 0 15px var(--accent-glow); }
+        .logo-name { font-weight: 600; letter-spacing: 4px; font-size: 0.85rem; text-transform: uppercase; font-family: 'Montserrat', sans-serif;}
+
+        nav ul { display: flex; gap: 3rem; list-style: none; }
+        nav a { position: relative; text-decoration: none; color: var(--text-main); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; opacity: 0.8; padding-bottom: 5px;}
+        nav a:hover { opacity: 1; color: #fff; text-shadow: 0 0 10px rgba(236, 72, 153, 0.8); }
+        nav a::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+            box-shadow: 0 0 10px var(--accent-glow); transition: width 0.3s ease, left 0.3s ease;
+        }
+        nav a:hover::after { width: 100%; left: 0; }
+
+        /* --- BOTONES "GLOW" --- */
+        .btn-header, .btn-submit, .btn-pack {
+            text-decoration: none; display: inline-block; text-align: center;
+            background: linear-gradient(135deg, var(--accent-violet), var(--accent-glow)) !important;
+            color: #fff !important; font-size: 0.7rem; font-weight: 600; font-family: 'Montserrat', sans-serif;
+            padding: 14px 30px; border-radius: 50px; text-transform: uppercase; letter-spacing: 2px;
+            border: 1px solid rgba(255,255,255,0.2) !important; 
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4), inset 0 0 10px rgba(255,255,255,0.2); 
+            transition: all 0.5s ease-in-out;
+        }
+        .btn-header:hover, .btn-submit:hover, .btn-pack:hover {
+            transform: translateY(-3px); box-shadow: 0 8px 30px rgba(236, 72, 153, 0.8), 0 0 20px rgba(109, 40, 217, 0.6);
+            background: linear-gradient(135deg, var(--accent-glow), var(--accent-violet)) !important;
+        }
+
+        /* --- LAYOUT --- */
+        section { padding: 8rem 8% 6rem; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1;}
+
+        /* --- HERO --- */
+        .hero { flex-direction: row; align-items: center; gap: 60px; }
+        .hero-content { flex: 1.2; }
+        .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 6px; text-transform: uppercase; color: var(--accent-glow); margin-bottom: 1.5rem; display: block; font-family: 'Montserrat', sans-serif; }
+        .hero-content h1 { font-size: clamp(2.8rem, 6vw, 5.5rem); line-height: 1.1; margin-bottom: 2rem; font-weight: 700; }
+        .hero-content p { font-size: 1.15rem; max-width: 520px; margin-bottom: 3rem; color: var(--text-muted); }
+
+        /* --- MOCKUP IPHONE --- */
+        .hero-mockup { flex: 0.8; display: flex; justify-content: center; perspective: 1200px; }
+        .iphone-case { 
+            width: 320px; height: 640px; max-width: 90vw; background: #050208; border-radius: 50px; padding: 12px; 
+            box-shadow: 0 0 50px rgba(109, 40, 217, 0.3), inset 0 0 10px rgba(255,255,255,0.1); 
+            transform: rotate(-5deg); transition: transform 0.1s ease-out; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .iphone-screen[style] { background: var(--bg-secondary) !important; border: 1px solid var(--border-subtle) !important;}
+        .iphone-screen div[style*="background:#3E2723"] { background: linear-gradient(135deg, var(--accent-violet), var(--accent-glow)) !important; box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3) !important; }
+        .iphone-screen h3[style] { color: var(--text-main) !important; }
+        .iphone-screen a[style*="background: #C5A059"] { background: linear-gradient(135deg, var(--accent-violet), var(--accent-glow)) !important; box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4) !important; }
+        .iphone-screen a[style*="background: #3E2723"] { background: transparent !important; border: 1px solid var(--accent-violet) !important; box-shadow: none !important; }
+        .iphone-screen div[style*="color: #3E2723"] { color: var(--text-muted) !important; }
+
+        /* --- PORTAFOLIO PARALLAX --- */
+        .portfolio-section { background-color: transparent; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 50px; }
+        .project-card { border-radius: 12px; overflow: hidden; position: relative;}
+        .project-img-wrapper { width: 100%; height: 500px; overflow: hidden; background: var(--bg-secondary); margin-bottom: 20px; border-radius: 8px; border: 1px solid var(--border-subtle); position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .project-img-wrapper img { width: 100%; height: 120%; object-fit: cover; opacity: 0.8; transition: opacity 0.4s; }
+        .project-card:hover img { opacity: 1; filter: contrast(1.1) brightness(1.1); }
+        .project-card h4 { font-size: 1.4rem; margin-bottom: 5px; }
+        .project-card span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-glow); font-family: 'Montserrat', sans-serif;}
+
+        /* --- SERVICIOS & EFECTO LATIDO (SHIMMER) --- */
+        .services-section { background-color: rgba(23, 10, 41, 0.5); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); backdrop-filter: blur(10px);}
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; perspective: 1000px; }
+        
+        @keyframes shimmerAnim { 0% { left: -150%; } 100% { left: 250%; } }
+        
+        .service-card { 
+            background: rgba(255, 255, 255, 0.02); padding: 50px 35px; 
+            border: 1px solid rgba(255,255,255,0.05); transition: transform 0.2s ease-out, box-shadow 0.4s, border-color 0.4s, background 0.4s;
+            border-radius: 16px; transform-style: preserve-3d; position: relative; overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.02), 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .service-card .shimmer {
+            position: absolute; top: 0; left: -150%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(236, 72, 153, 0.15), transparent);
+            transform: skewX(-20deg); pointer-events: none;
+        }
+        .service-card:hover { 
+            background: rgba(109, 40, 217, 0.1); 
+            border-color: rgba(236, 72, 153, 0.5);
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.2), inset 0 0 20px rgba(109, 40, 217, 0.2);
+        }
+        .service-card:hover .shimmer { animation: shimmerAnim 1.8s infinite; }
+        
+        .service-card span { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--accent-glow); display: block; margin-bottom: 20px; transform: translateZ(20px); }
+        .service-card h3 { font-size: 1.8rem; margin-bottom: 12px; transform: translateZ(30px); }
+        .service-card p { font-size: 0.9rem; color: var(--text-muted); transform: translateZ(20px); }
+        .btn-more { color: var(--text-main); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-top: 20px; display: inline-block; font-family: 'Montserrat', sans-serif; transform: translateZ(25px);}
+        .service-card:hover .btn-more { color: var(--accent-glow); }
+
+        /* --- PACKS & BORDES GLOW SÓLIDOS --- */
+        .packs-section { background-color: transparent; }
+        .packs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
+        .pack-card { 
+            border: 1px solid var(--border-subtle); padding: 50px 30px; display: flex; flex-direction: column; transition: 0.3s; 
+            background: rgba(20, 10, 35, 0.6); border-radius: 16px; position: relative; backdrop-filter: blur(10px);
+        }
+        .pack-card:hover { transform: translateY(-5px); }
+        .pack-card h4 { font-size: 1.8rem; margin-bottom: 1rem; color: #fff;}
+        .pack-card .price { font-size: 2.5rem; color: var(--accent-glow); margin-bottom: 2rem; }
+        .pack-card ul { list-style: none; margin-bottom: 2rem; flex-grow: 1; }
+        .pack-card li { font-size: 0.9rem; margin-bottom: 12px; color: var(--text-muted); display: flex; gap: 10px; }
+        .pack-card li::before { content: "—"; color: var(--accent-violet); }
+
+        @keyframes dynamicGlowBorder { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+        .pack-card[style*="background: var(--marrón-oscuro)"] {
+            background: var(--bg-secondary) !important;
+            border: 2px solid transparent !important;
+            background-clip: padding-box !important;
+            position: relative; z-index: 1;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5) !important;
+        }
+        .pack-card[style*="background: var(--marrón-oscuro)"]::before {
+            content: ''; position: absolute; inset: -2px; border-radius: 18px;
+            background: linear-gradient(135deg, var(--accent-glow), var(--accent-cyan), var(--accent-violet));
+            z-index: -1; animation: dynamicGlowBorder 5s linear infinite;
+        }
+        .pack-card[style*="background: var(--marrón-oscuro)"]::after {
+            content: ''; position: absolute; inset: -2px; border-radius: 18px;
+            background: linear-gradient(135deg, var(--accent-glow), var(--accent-cyan), var(--accent-violet));
+            z-index: -2; filter: blur(15px); opacity: 0.7; animation: dynamicGlowBorder 5s linear infinite;
+        }
+        .pack-card[style*="background: var(--marrón-oscuro)"]:hover { transform: translateY(-8px) !important; }
+        .pack-card[style*="background: var(--marrón-oscuro)"] .btn-pack {
+            background: transparent !important; border: 1px solid var(--accent-glow) !important; color: var(--text-main) !important;
+        }
+        .pack-card[style*="background: var(--marrón-oscuro)"] .btn-pack:hover {
+            background: var(--accent-glow) !important; box-shadow: 0 0 20px rgba(236, 72, 153, 0.8) !important; color: #fff !important;
+        }
+
+        /* --- TESTIMONIO --- */
+        .testimonial-section { background: rgba(23, 10, 41, 0.5); text-align: center; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); backdrop-filter: blur(10px);}
+        .testimonial-quote { font-size: clamp(1.8rem, 4vw, 2.8rem); font-style: italic; max-width: 900px; margin: 0 auto; line-height: 1.4; text-shadow: 0 0 20px rgba(255,255,255,0.2);}
+
+        /* --- CONTACTO --- */
+        .contact-section { background-color: transparent; }
+        .contact-container { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 100px; 
+            background: rgba(20, 10, 35, 0.7); padding: 80px; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            backdrop-filter: blur(20px);
+        }
+        .contact-info h2 { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.1; margin-bottom: 1.5rem; }
+        
+        .contact-form input, .contact-form textarea, .contact-form select { 
+            width: 100%; background: transparent; border: none; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            padding: 1.2rem 1rem; color: #fff; margin-bottom: 1.5rem; 
+            font-family: 'Montserrat', sans-serif; font-size: 0.9rem; outline: none; 
+            transition: all 0.4s ease; border-radius: 4px 4px 0 0;
+            background-image: linear-gradient(90deg, var(--accent-violet), var(--accent-glow));
+            background-size: 0% 2px;
+            background-position: left bottom;
+            background-repeat: no-repeat;
+        }
+        .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { 
+            border-bottom-color: transparent;
+            background-color: rgba(255, 255, 255, 0.02); 
+            background-size: 100% 2px;
+            box-shadow: 0px 15px 20px -10px rgba(236, 72, 153, 0.3); 
+        }
+        .contact-form select { color: var(--text-muted); cursor: pointer; appearance: none; }
+        .contact-form select option { background: var(--bg-secondary); color: var(--text-main); }
+
+        /* --- MODALES --- */
+        .service-detail {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 5, 16, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            z-index: 3000; display: none; padding: 100px 8%; overflow-y: auto; color: var(--text-main);
+        }
+        .close-detail { position: fixed; top: 40px; right: 8%; color: #fff; font-size: 1.5rem; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; font-family: 'Montserrat', sans-serif; cursor: pointer; text-shadow: 0 0 10px var(--accent-glow);}
+        .detail-content { max-width: 800px; margin: 0 auto; }
+        .detail-content h2 { font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 2rem; text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);}
+        .detail-content p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem; color: var(--text-muted); font-family: 'Montserrat', sans-serif; font-weight: 300;}
+        .process-step { border-left: 2px solid var(--accent-glow); padding-left: 30px; margin-bottom: 40px; box-shadow: -5px 0 15px -5px var(--accent-glow); }
+        .process-step h4 { color: #fff; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; font-family: 'Montserrat', sans-serif; font-weight: 500;}
+
+        /* --- RESPONSIVIDAD --- */
+        @media (max-width: 1100px) {
+            header { padding: 1rem 5%; } nav { display: none; } section { padding: 6rem 5% 4rem; }
+            .hero { flex-direction: column-reverse; text-align: center; gap: 40px; } .hero-content p { margin: 0 auto 3rem; }
+            .portfolio-grid, .services-grid, .packs-grid { grid-template-columns: 1fr; }
+            .contact-container { grid-template-columns: 1fr; padding: 40px 20px; gap: 40px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);}
+            .iphone-case { width: 280px; height: 560px; transform: rotate(0deg); }
+            .aura-bg { display: none; }
+        }
+
+        /* ── CANVAS DE PARTÍCULAS & LÍNEAS DE LUZ ── */
+        #particle-canvas {
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 0;
+            opacity: 0.55;
+        }
+
+        /* ── TEXTO HERO CON GRADIENT NEON ── */
+        .hero-content h1 .gsap-mask-inner {
+            background: linear-gradient(90deg, #fff 20%, var(--accent-glow) 50%, var(--accent-cyan) 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(236,72,153,0.7)) drop-shadow(0 0 60px rgba(6,182,212,0.4));
+        }
+
+        /* ── EFECTO GLOW PULSANTE EN LOGO ── */
+        @keyframes logoPulse {
+            0%, 100% { text-shadow: 0 0 15px var(--accent-glow), 0 0 30px var(--accent-glow); }
+            50%       { text-shadow: 0 0 25px var(--accent-cyan), 0 0 55px var(--accent-cyan); }
+        }
+        .logo-symbol { animation: logoPulse 3s ease-in-out infinite; }
+
+        /* ── LÍNEAS HORIZONTALES TIPO SCAN ── */
+        @keyframes scanLine {
+            0%   { transform: translateY(-100vh); opacity: 0; }
+            10%  { opacity: 0.3; }
+            90%  { opacity: 0.3; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        .scan-line {
+            position: fixed; left: 0; width: 100vw; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+            pointer-events: none; z-index: 1;
+            animation: scanLine 8s linear infinite;
+        }
+        .scan-line:nth-child(2) { animation-delay: -4s; height: 2px; opacity: 0.15; background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent); }
+        .scan-line:nth-child(3) { animation-delay: -2s; height: 1px; opacity: 0.1; }
+
+        /* ── AURA LINES ANIMADAS (ONDAS LATERALES) ── */
+        @keyframes auraLineMove {
+            0%   { transform: translateX(-100%) skewX(-10deg); opacity: 0; }
+            20%  { opacity: 1; }
+            80%  { opacity: 0.7; }
+            100% { transform: translateX(120vw) skewX(-10deg); opacity: 0; }
+        }
+        .aura-line {
+            position: fixed; top: 0; left: 0;
+            width: 200px; height: 100vh;
+            background: linear-gradient(90deg, transparent, rgba(109,40,217,0.07), transparent);
+            pointer-events: none; z-index: 0;
+            animation: auraLineMove 12s ease-in-out infinite;
+        }
+        .aura-line:nth-child(2) { animation-delay: -4s;  background: linear-gradient(90deg, transparent, rgba(236,72,153,0.06), transparent); width: 120px; }
+        .aura-line:nth-child(3) { animation-delay: -8s;  background: linear-gradient(90deg, transparent, rgba(6,182,212,0.05), transparent); width: 80px; }
+
+        /* ── EYEBROW GLOW UNDERLINE ── */
+        .eyebrow {
+            position: relative;
+        }
+        .eyebrow::after {
+            content: '';
+            position: absolute; left: 0; bottom: -6px;
+            width: 40px; height: 2px;
+            background: linear-gradient(90deg, var(--accent-glow), transparent);
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        /* ── HERO SUBTITLE REVEAL GLOW ── */
+        .hero-content p {
+            text-shadow: 0 0 20px rgba(167,139,250,0.3);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="aura-bg"></div>
+
+    <canvas id="particle-canvas"></canvas>
+    <div class="scan-line"></div>
+    <div class="scan-line"></div>
+    <div class="scan-line"></div>
+    <div class="aura-line"></div>
+    <div class="aura-line"></div>
+    <div class="aura-line"></div>
+    
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <header id="main-header">
+        <a href="#" class="logo">
+            <span class="logo-symbol">Z</span>
+            <span class="logo-name">ZIPHRA DESIGN</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#packs">Packs</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <a href="#contacto" class="btn-header">Cotizar</a>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <span class="eyebrow reveal">Visual Branding Studio</span>
+            <h1 class="gsap-mask"><span class="gsap-mask-inner">ZIPHRA</span></h1>
+            <p class="reveal">REVELANDO TU IDENTIDAD: DISEÑO DE MARCA, WEB Y EDITORIAL.</p>
+            <a href="#servicios" class="btn-submit reveal" style="text-decoration:none; display:inline-block;">Explorar servicios</a>
+        </div>
+        <div class="hero-mockup">
+            <div class="iphone-case" id="phone">
+                <div class="iphone-screen" style="width: 100%; height: 100%; background: #F1ECE1; border-radius: 40px; overflow: hidden; padding: 30px 20px; display: flex; flex-direction: column; position: relative;">
+                    <div style="width: 100px; height: 20px; background: #121212; position: absolute; top: 0; left: 50%; transform: translateX(-50%); border-bottom-left-radius: 15px; border-bottom-right-radius: 15px;"></div>
+                    <div style="text-align:center; margin-top: 20px; margin-bottom:30px;">
+                        <div style="width:60px; height:60px; background:#3E2723; border-radius:50%; margin:0 auto; color:white; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display'; font-size: 1.2rem; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">LS</div>
+                    </div>
+                    <h3 style="text-align:center; margin-bottom:25px; font-family:'Playfair Display'; color: #3E2723; font-size: 1.4rem;">Tu Marca Aquí</h3>
+                    <a href="https://wa.me/18299344005" target="_blank" style="text-decoration: none; background: #C5A059; color: white; padding: 14px; border-radius: 50px; text-align: center; margin-bottom: 12px; font-size: 0.85rem; font-weight: 700; transition: 0.3s; display: block; box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);">WhatsApp</a>
+                    <a href="https://www.instagram.com/lynta_studio?igsh=Z3YxbTRza2x2OWFx&utm_source=qr" target="_blank" style="text-decoration: none; background: #3E2723; color: white; padding: 14px; border-radius: 50px; text-align: center; margin-bottom: 12px; font-size: 0.85rem; font-weight: 700; transition: 0.3s; display: block; box-shadow: 0 4px 15px rgba(62, 39, 35, 0.3);">Instagram</a>
+                    <div style="margin-top:auto; text-align:center; font-size:0.7rem; opacity:0.5; color: #3E2723; letter-spacing: 1px; font-weight: 600;">INTERACCIÓN REAL</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos" class="portfolio-section">
+        <span class="eyebrow reveal">Showcase</span>
+        <h2 class="gsap-mask" style="font-size: 3.5rem; margin-bottom: 20px;"><span class="gsap-mask-inner">Proyectos Destacados</span></h2>
+        <div class="portfolio-grid">
+            <div class="project-card reveal">
+                <div class="project-img-wrapper"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800" alt="Work"></div>
+                <span>Luxury Branding</span><h4>Villa Royale</h4>
+            </div>
+            <div class="project-card reveal">
+                <div class="project-img-wrapper"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=800" alt="Work"></div>
+                <span>Web Design</span><h4>Aura Studio</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="services-section">
+        <span class="eyebrow reveal">Servicios</span>
+        <h2 class="gsap-mask" style="font-size: 3.5rem;"><span class="gsap-mask-inner">Expertise Creativa</span></h2>
+        <div class="services-grid">
+            <div class="service-card reveal" onclick="openService('branding')"><div class="shimmer"></div><span>01.</span><h3>Branding</h3><p>Identidades visuales para marcas exclusivas.</p><div class="btn-more">Saber más +</div></div>
+            <div class="service-card reveal" onclick="openService('digital')"><div class="shimmer"></div><span>02.</span><h3>Digital Cards</h3><p>Networking interactivo de alto impacto.</p><div class="btn-more">Saber más +</div></div>
+            <div class="service-card reveal" onclick="openService('web')"><div class="shimmer"></div><span>03.</span><h3>Web Design</h3><p>Estética editorial aplicada al entorno digital.</p><div class="btn-more">Saber más +</div></div>
+            <div class="service-card reveal" onclick="openService('social')"><div class="shimmer"></div><span>04.</span><h3>Social Content</h3><p>Curaduría visual para feeds de Instagram.</p><div class="btn-more">Saber más +</div></div>
+            <div class="service-card reveal" onclick="openService('packaging')"><div class="shimmer"></div><span>05.</span><h3>Packaging</h3><p>Diseño de empaques que elevan el unboxing.</p><div class="btn-more">Saber más +</div></div>
+            <div class="service-card reveal" onclick="openService('editorial')"><div class="shimmer"></div><span>06.</span><h3>Editorial</h3><p>Diseño de catálogos y revistas digitales.</p><div class="btn-more">Saber más +</div></div>
+            <div class="service-card reveal" onclick="openService('consultoria')"><div class="shimmer"></div><span>07.</span><h3>Consultoría</h3><p>Asesoría en posicionamiento de marca.</p><div class="btn-more">Saber más +</div></div>
+        </div>
+    </section>
+
+    <section id="packs" class="packs-section">
+        <span class="eyebrow reveal">Inversión</span>
+        <h2 class="gsap-mask" style="font-size: 3.5rem;"><span class="gsap-mask-inner">Nuestros Packs</span></h2>
+        <div class="packs-grid">
+            <div class="pack-card reveal"><h4>Essential</h4><div class="price">$250</div><ul><li>Logo Principal</li><li>Paleta de Colores</li><li>Tipografías</li><li>Digital Card</li></ul><a href="#contacto" class="btn-pack" onclick="selectPack('Essential')">Seleccionar</a></div>
+            <div class="pack-card reveal" style="background: var(--marrón-oscuro);"><h4>Premium</h4><div class="price">$450</div><ul><li>Branding Completo</li><li>Manual de Marca</li><li>Digital Card Pro</li><li>Redes Sociales</li></ul><a href="#contacto" class="btn-pack" onclick="selectPack('Premium')">Seleccionar</a></div>
+            <div class="pack-card reveal"><h4>Elite</h4><div class="price">$800</div><ul><li>Pack Premium</li><li>Web Editorial</li><li>SEO Básico</li><li>Papelería Digital</li></ul><a href="#contacto" class="btn-pack" onclick="selectPack('Elite')">Seleccionar</a></div>
+        </div>
+    </section>
+
+    <section class="testimonial-section reveal">
+        <p class="testimonial-quote gsap-mask"><span class="gsap-mask-inner">"ZIPHRA ha logrado capturar la esencia de mi marca con una elegancia que no creía posible. El diseño habla por sí solo."</span></p>
+        <p style="margin-top: 20px; font-weight: 700; letter-spacing: 2px; color: var(--accent-glow);"> Herminia Rodriguez — Docente </p>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <div class="contact-container reveal">
+            <div class="contact-info">
+                <h2 class="gsap-mask"><span class="gsap-mask-inner">¿Llevamos tu marca al <br><i>siguiente nivel?</i></span></h2>
+                <p style="opacity: 0.7; font-size: 1.1rem; margin-top: 20px;">Estamos listos para darle vida a tu visión con la estética de ZIPHRA.</p>
+            </div>
+            <div class="contact-form">
+                <form id="ziphraContactForm">
+                    <input type="text" id="nombre" placeholder="TU NOMBRE" required>
+                    <input type="email" id="email" placeholder="TU CORREO" required>
+                    <select id="budget">
+                        <option value="" disabled selected>PRESUPUESTO ESTIMADO</option>
+                        <option value="$250 - $500">$250 - $500</option>
+                        <option value="$500 - $1,000">$500 - $1,000</option>
+                        <option value="Más de $1,000">Más de $1,000</option>
+                    </select>
+                    <textarea rows="4" placeholder="¿CÓMO PODEMOS AYUDARTE?" id="form-mensaje" required></textarea>
+                    <button type="button" class="btn-submit" onclick="sendWhatsApp()">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal-branding" class="service-detail"><div class="close-detail" onclick="closeAll()">✕ Cerrar</div><div class="detail-content"><h2>Branding <i>Premium</i></h2><div class="process-step"><h4>Entregables Elite</h4><p>• Manual de Marca • Logo Principal & Secundario • Tipografías • Paleta de Color Premium.</p></div><a href="#contacto" class="btn-submit" style="display:inline-block; text-decoration:none;" onclick="closeAll()">Iniciar mi marca</a></div></div>
+    <div id="modal-digital" class="service-detail"><div class="close-detail" onclick="closeAll()">✕ Cerrar</div><div class="detail-content"><h2>Digital <i>Experience</i></h2><div class="process-step"><h4>Entregables</h4><p>• Diseño UX Móvil • Links a Redes • Botón WhatsApp Directo • QR Personalizado.</p></div><a href="#contacto" class="btn-submit" style="display:inline-block; text-decoration:none;" onclick="closeAll()">Pedir mi tarjeta</a></div></div>
+    <div id="modal-web" class="service-detail"><div class="close-detail" onclick="closeAll()">✕ Cerrar</div><div class="detail-content"><h2>Web <i>Design</i></h2><div class="process-step"><h4>Entregables</h4><p>• Landing Page • SEO Optimizado • Responsive Design • Hosting Incluido (1 año).</p></div><a href="#contacto" class="btn-submit" style="display:inline-block; text-decoration:none;" onclick="closeAll()">Cotizar mi web</a></div></div>
+    <div id="modal-social" class="service-detail"><div class="close-detail" onclick="closeAll()">✕ Cerrar</div><div class="detail-content"><h2>Social <i>Content</i></h2><div class="process-step"><h4>Entregables</h4><p>• Diseño de 12 posts • Estética de Stories • Curaduría de Highlights • Plan de Contenido.</p></div><a href="#contacto" class="btn-submit" style="display:inline-block; text-decoration:none;" onclick="closeAll()">Potenciar mi IG</a></div></div>
+    <div id="modal-packaging" class="service-detail"><div class="close-detail" onclick="closeAll()">✕ Cerrar</div><div class="detail-content"><h2>Packaging <i>Design</i></h2><div class="process-step"><h4>Entregables</h4><p>• Diseño de Caja/Bolsa • Papel de seda • Etiquetas de producto • Mockups 3D.</p></div><a href="#contacto" class="btn-submit" style="display:inline-block; text-decoration:none;" onclick="closeAll()">Ver Empaques</a></div></div>
+    <div id="modal-editorial" class="service-detail"><div class="close-detail" onclick="closeAll()">✕ Cerrar</div><div class="detail-content"><h2>Editorial <i>Design</i></h2><div class="process-step"><h4>Entregables</h4><p>• Layout de Catálogo • Presentación de Servicios • Lookbook Digital • Tipografía Editorial.</p></div><a href="#contacto" class="btn-submit" style="display:inline-block; text-decoration:none;" onclick="closeAll()">Cotizar Catálogo</a></div></div>
+    <div id="modal-consultoria" class="service-detail"><div class="close-detail" onclick="closeAll()">✕ Cerrar</div><div class="detail-content"><h2>Branding <i>Consulting</i></h2><div class="process-step"><h4>Incluye</h4><p>• Auditoría de Marca • Análisis de Competencia • Estrategia de Crecimiento • Llamada de 60 min.</p></div><a href="#contacto" class="btn-submit" style="display:inline-block; text-decoration:none;" onclick="closeAll()">Agendar Sesión</a></div></div>
+
+    <script>
+        // Registrar ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- 1. LÓGICA DEL CURSOR & AURA (LERP + GPU + OPTIMIZADO) ---
+        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+        let ringX = mouseX, ringY = mouseY;
+        let auraX = mouseX, auraY = mouseY;
+        const dot = document.querySelector('.cursor-dot');
+        const ring = document.querySelector('.cursor-ring');
+        const aura = document.querySelector('.aura-bg');
+        const phone = document.getElementById('phone'); 
+
+        // FIX 5: Detección de dispositivos táctiles para rendimiento
+        const isTouchDevice = window.matchMedia('(hover: none)').matches;
+        let needsUpdate = false;
+
+        // SE DESACTIVA INICIALIZACIÓN FÍSICA PARA USAR CURSOR NATIVO
+        /*
+        if (isTouchDevice) {
+            dot.style.display = 'none';
+            ring.style.display = 'none';
+        }
+        */
+
+        function lerp(start, end, amt) { return (1 - amt) * start + amt * end; }
+
+        // FIX 1: Listener unificado con passive true
+        window.addEventListener('mousemove', e => {
+            mouseX = e.clientX; mouseY = e.clientY;
+            needsUpdate = true;
+
+            // EL MOVIMIENTO DEL DOT ES DESACTIVADO PARA USAR CURSOR NATIVO
+            /*
+            if (!isTouchDevice) {
+                gsap.set(dot, { x: mouseX, y: mouseY, force3D: true });
+            }
+            */
+
+            // Integración del tilt de teléfono (Antes estaba separado)
+            if (window.innerWidth > 1100) {
+                let xAxis = (window.innerWidth / 2 - e.pageX) / 30;
+                let yAxis = (window.innerHeight / 2 - e.pageY) / 30;
+                phone.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg) rotate(-5deg)`;
+            }
+        }, { passive: true });
+
+        function animateCursor() {
+            // FIX 2: Evitar gsap.set si no hay movimiento significativo
+            if (needsUpdate || Math.abs(ringX - mouseX) > 0.1 || Math.abs(auraX - mouseX) > 0.1) {
+                // EL MOVIMIENTO DEL RING SE DESACTIVA PARA USAR CURSOR NATIVO
+                /*
+                ringX = lerp(ringX, mouseX, 0.85); 
+                ringY = lerp(ringY, mouseY, 0.85);
+                gsap.set(ring, { x: ringX, y: ringY, force3D: true });
+                */
+
+                // EL AURA DE LUZ DE FONDO SE MANTIENE PORQUE ES UN EFECTO AMBIENTAL
+                auraX = lerp(auraX, mouseX, 0.25);
+                auraY = lerp(auraY, mouseY, 0.25);
+                gsap.set(aura, { x: auraX, y: auraY, force3D: true });
+                
+                needsUpdate = false;
+            }
+            requestAnimationFrame(animateCursor);
+        }
+
+        // SIEMPRE ANIMAMOS PARA EL AURA, YA QUE NO ES PARTE DEL CURSOR COMO TAL
+        animateCursor();
+
+        // --- 2. ESTADOS DEL CURSOR (HOVER MULTI-ZONA) - DESACTIVADO PARA USAR CURSOR NATIVO ---
+        /*
+        document.querySelectorAll('a, button, .service-card, .project-card, .pack-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                gsap.to(ring, { 
+                    width: 80, height: 80, 
+                    backgroundColor: 'rgba(236,72,153,0.2)', 
+                    borderColor: '#fff', 
+                    boxShadow: '0 0 20px rgba(236, 72, 153, 0.8), inset 0 0 10px rgba(255, 255, 255, 0.5)',
+                    duration: 0.3, force3D: true 
+                });
+                
+                if(el.classList.contains('project-card')) { 
+                    ring.innerHTML = 'VER'; 
+                } else if(el.classList.contains('service-card') || el.classList.contains('pack-card')) { 
+                    ring.innerHTML = 'EXPLORAR'; 
+                }
+            });
+            el.addEventListener('mouseleave', () => {
+                gsap.to(ring, { 
+                    width: 40, height: 40, 
+                    backgroundColor: 'transparent', 
+                    borderColor: 'rgba(109, 40, 217, 0.8)', 
+                    boxShadow: '0 0 20px rgba(109, 40, 217, 0.4), inset 0 0 10px rgba(109, 40, 217, 0.2)',
+                    duration: 0.3, force3D: true 
+                });
+                ring.innerHTML = '';
+            });
+        });
+        */
+
+        // --- 3. ANIMACIONES TEXT REVEAL CON SKEW ---
+        gsap.utils.toArray('.gsap-mask').forEach(mask => {
+            let inner = mask.querySelector('.gsap-mask-inner');
+            gsap.fromTo(inner, 
+                { y: "110%", skewY: 7, opacity: 0 }, 
+                { y: "0%", skewY: 0, opacity: 1, duration: 1.4, ease: "power4.out", force3D: true, scrollTrigger: { trigger: mask, start: "top 90%" } }
+            );
+        });
+
+        // --- 4. SCROLL PARALLAX EN PORTAFOLIO ---
+        gsap.utils.toArray('.project-img-wrapper img').forEach(img => {
+            gsap.fromTo(img, 
+                { y: "-10%" }, 
+                { y: "10%", ease: "none", force3D: true, scrollTrigger: { trigger: img.parentElement, scrub: true } }
+            );
+        });
+
+        // --- 5. MICRO-INTERACCIONES (TILT TARJETAS CON FIX 3) ---
+        const header = document.getElementById('main-header');
+
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 50) { header.style.padding = "0.8rem 8%"; } 
+            else { header.style.padding = "1.5rem 8%"; }
+        }, { passive: true });
+
+        document.querySelectorAll('.service-card').forEach(card => {
+            let tiltPending = false; 
+            
+            card.addEventListener('mousemove', e => {
+                if(window.innerWidth <= 1100) return; 
+                if (tiltPending) return; 
+                tiltPending = true;
+
+                requestAnimationFrame(() => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left; 
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2; 
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -8; 
+                    const rotateY = ((x - centerX) / centerX) * 8;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+                    tiltPending = false;
+                });
+            }, { passive: true }); 
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) translateY(0)`;
+            });
+        });
+
+        // --- 6. FUNCIONES EXISTENTES ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function openService(type) { document.getElementById('modal-' + type).style.display = 'block'; document.body.style.overflow = 'hidden'; }
+        function closeAll() { document.querySelectorAll('.service-detail').forEach(m => m.style.display = 'none'); document.body.style.overflow = 'auto'; }
+        function selectPack(packName) { document.getElementById('form-mensaje').value = "Hola ZIPHRA, me interesa el " + packName + ". ¿Podrían darme más información?"; }
+
+        function sendWhatsApp() {
+            const nombre = document.getElementById('nombre').value; const email = document.getElementById('email').value;
+            const presupuesto = document.getElementById('budget').value; const mensaje = document.getElementById('form-mensaje').value;
+            if(!nombre || !email || !mensaje) { alert("Por favor, completa los campos principales."); return; }
+            const phoneStr = "18299344005"; 
+            const text = `Hola ZIPHRA DESIGN! %0A%0A*Nombre:* ${nombre}%0A*Email:* ${email}%0A*Presupuesto:* ${presupuesto}%0A*Mensaje:* ${mensaje}`;
+            window.open(`https://api.whatsapp.com/send?phone=${phoneStr}&text=${text}`, '_blank');
+        }
+
+        // ── CANVAS PARTÍCULAS & LÍNEAS DE LUZ ──────────────────────────────
+        (function() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let W, H, particles = [], lines = [];
+            const COLORS = ['rgba(236,72,153,{a})', 'rgba(109,40,217,{a})', 'rgba(6,182,212,{a})', 'rgba(255,255,255,{a})'];
+
+            function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+            resize();
+            window.addEventListener('resize', resize, { passive: true });
+
+            // Partículas de polvo
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: Math.random() * 1920, y: Math.random() * 1080,
+                    r: Math.random() * 1.8 + 0.3,
+                    vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+                    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                    alpha: Math.random() * 0.5 + 0.1,
+                    twinkle: Math.random() * Math.PI * 2,
+                    twinkleSpeed: Math.random() * 0.02 + 0.005
+                });
+            }
+
+            // Líneas de luz (streak)
+            for (let i = 0; i < 6; i++) {
+                lines.push({
+                    x: Math.random() * 1920, y: Math.random() * 1080,
+                    length: Math.random() * 200 + 80,
+                    angle: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 0.3 + 0.1,
+                    alpha: Math.random() * 0.3 + 0.05,
+                    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                    width: Math.random() * 1.5 + 0.5
+                });
+            }
+
+            function drawParticles() {
+                ctx.clearRect(0, 0, W, H);
+
+                // Draw streak lines
+                lines.forEach(l => {
+                    l.twinkle = (l.twinkle || 0) + 0.01;
+                    const alpha = l.alpha * (0.6 + 0.4 * Math.sin(l.twinkle));
+                    ctx.save();
+                    ctx.translate(l.x % W, l.y % H);
+                    ctx.rotate(l.angle);
+                    const grad = ctx.createLinearGradient(0, 0, l.length, 0);
+                    grad.addColorStop(0, l.color.replace('{a}', '0'));
+                    grad.addColorStop(0.5, l.color.replace('{a}', alpha.toFixed(2)));
+                    grad.addColorStop(1, l.color.replace('{a}', '0'));
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = l.width;
+                    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(l.length, 0);
+                    ctx.stroke();
+                    ctx.restore();
+                    l.x += Math.cos(l.angle) * l.speed;
+                    l.y += Math.sin(l.angle) * l.speed;
+                });
+
+                // Draw particles
+                particles.forEach(p => {
+                    p.twinkle += p.twinkleSpeed;
+                    const alpha = p.alpha * (0.5 + 0.5 * Math.sin(p.twinkle));
+                    ctx.beginPath();
+                    ctx.arc(p.x % W, p.y % H, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color.replace('{a}', alpha.toFixed(2));
+                    // tiny glow
+                    ctx.shadowBlur = p.r * 6;
+                    ctx.shadowColor = p.color.replace('{a}', (alpha * 0.6).toFixed(2));
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < 0) p.x += W; if (p.x > W) p.x -= W;
+                    if (p.y < 0) p.y += H; if (p.y > H) p.y -= H;
+                });
+
+                requestAnimationFrame(drawParticles);
+            }
+            drawParticles();
+        })();
+
+    </script>
+</body>
+</html>
